@@ -32,9 +32,10 @@ endif()
 execute (_revision "${GIT_EXECUTABLE}" ${_git_safe_directory} "rev-parse" "--short" "HEAD")
 execute (_commit_count "${GIT_EXECUTABLE}" ${_git_safe_directory} "rev-list" "--count" "--all")
 
+file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/../VERSION" SHADOWWORLD_VERSION LIMIT_COUNT 1)
 file (READ "${_noggit_revision_template_file}" _template_blob)
 file (READ "${CMAKE_CURRENT_LIST_FILE}" _self_blob)
-string (SHA256 _state_hash "${_dirty_marker}${_revision}${_template_blob}${_self_blob}")
+string (SHA256 _state_hash "${SHADOWWORLD_VERSION}${_dirty_marker}${_revision}${_template_blob}${_self_blob}")
 
 if (EXISTS ${_noggit_revision_state_file})
   file (READ "${_noggit_revision_state_file}" _old_state_hash)
